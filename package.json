@@ -1,0 +1,7 @@
+{
+  "name": "satesehat",
+  "private": true,
+  "scripts": {
+    "dev": "php -S localhost:3000"
+  }
+}
