@@ -1,3 +1,4 @@
+const appBase = (document.querySelector('meta[name="satesehat-base"]')?.content || '').replace(/\/$/, '');
 const quantities = {};
 const rupiah = amount => 'Rp' + Number(amount).toLocaleString('id-ID');
 
@@ -53,7 +54,7 @@ document.getElementById('orderForm')?.addEventListener('submit', async function 
   button.textContent = 'Memproses pesanan...';
 
   try {
-    const response = await fetch('/api/order_create.php', { method: 'POST', body: form });
+    const response = await fetch(appBase + '/api/order_create.php', { method: 'POST', body: form });
     const result = await response.json();
     if (!response.ok) throw new Error(result.message || 'Pesanan gagal diproses.');
     window.open(result.whatsapp_url, '_blank', 'noopener,noreferrer');
@@ -77,7 +78,7 @@ document.getElementById('orderForm')?.addEventListener('submit', async function 
 document.getElementById('feedbackForm')?.addEventListener('submit', async function (event) {
   event.preventDefault();
   try {
-    const response = await fetch('/api/feedback_create.php', { method: 'POST', body: new FormData(this) });
+    const response = await fetch(appBase + '/api/feedback_create.php', { method: 'POST', body: new FormData(this) });
     const result = await response.json();
     alert(result.message || 'Masukan dikirim.');
     if (response.ok) this.reset();

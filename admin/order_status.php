@@ -5,7 +5,7 @@ $app = require __DIR__ . '/../config/app.php';
 
 $expectedCookie = hash_hmac('sha256', 'satesehat-admin-authenticated', (string)(getenv('ADMIN_PASSWORD') ?: 'sate123'));
 if (!isset($_COOKIE['satesehat_admin']) || !hash_equals($expectedCookie, (string)$_COOKIE['satesehat_admin'])) {
-    header('Location: /admin');
+    header('Location: ' . app_url('/admin'));
     exit;
 }
 
@@ -16,5 +16,5 @@ if ($id > 0 && in_array($status, $allowed, true)) {
     $stmt = db()->prepare('UPDATE orders SET status = ? WHERE id = ?');
     $stmt->execute([$status, $id]);
 }
-header('Location: /admin');
+header('Location: ' . app_url('/admin'));
 exit;

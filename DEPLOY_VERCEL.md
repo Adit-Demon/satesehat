@@ -33,11 +33,16 @@ Di Vercel: Project → Settings → Environment Variables, tambahkan:
 - `DB_DATABASE`
 - `DB_USERNAME`
 - `DB_PASSWORD`
+- `DB_SSL=true/false` jika provider membutuhkan koneksi SSL
+- `DB_SSL_CA`, `DB_SSL_CERT`, dan `DB_SSL_KEY` jika sertifikat dipersyaratkan
 - `APP_WHATSAPP` dengan format kode negara tanpa `+`, misalnya `6281234567890`
 - `APP_INSTAGRAM`
 - `APP_TIKTOK`
 - `APP_GOOGLE_FORM` (boleh dikosongkan)
 - `ADMIN_PASSWORD` dengan password kuat
+- `APP_QRIS` (URL atau informasi QRIS, boleh dikosongkan)
+- `APP_BANK`
+- `APP_EWALLET`
 
 Centang Production, Preview, dan Development lalu lakukan redeploy.
 

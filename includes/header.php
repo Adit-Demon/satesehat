@@ -7,17 +7,19 @@ $app = require __DIR__ . '/../config/app.php';
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="SATESEHAT - sate buah segar untuk mahasiswa Kota Malang">
   <meta name="satesehat-whatsapp" content="<?= e($app['whatsapp']) ?>">
+  <meta name="satesehat-base" content="<?= e(app_url()) ?>">
   <title>SATESEHAT — Segarnya Buah, Sekali Gigitan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="<?= e(app_url('/assets/css/style.css')) ?>">
+  <link rel="stylesheet" href="<?= e(app_url('/assets/css/redesign.css')) ?>">
 </head>
 <body>
 <header class="topbar">
   <div class="container nav">
     <a class="brand" href="#top" aria-label="SATESEHAT beranda">
-      <img src="/assets/img/logo.svg" alt="Logo SATESEHAT">
+      <img src="<?= e(app_url('/assets/img/logo.svg')) ?>" alt="Logo SATESEHAT">
       <span>SATESEHAT</span>
     </a>
     <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
