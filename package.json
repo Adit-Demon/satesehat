@@ -2,6 +2,7 @@
   "name": "satesehat",
   "private": true,
   "scripts": {
-    "dev": "php -S localhost:3000"
+    "dev": "php -S localhost:3000",
+    "start": "php -S localhost:3000"
   }
 }

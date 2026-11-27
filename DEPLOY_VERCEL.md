@@ -1,50 +1,54 @@
 # Deploy SATESEHAT ke Vercel
 
 ## 1. Siapkan database online
-Database XAMPP tidak dapat diakses dari Vercel. Gunakan MySQL/MariaDB online, misalnya Railway, Aiven, atau Clever Cloud.
+Database XAMPP tidak dapat diakses dari Vercel. Gunakan MySQL/MariaDB online, misalnya TiDB Cloud, Railway, Aiven, atau provider lain yang mengizinkan koneksi internet.
 
 1. Buat database baru.
-2. Import isi `database/satesehat.sql` melalui SQL Console/provider database.
+2. Import `database/satesehat-cloud.sql` melalui SQL Console/provider database. Jangan mengimport versi lokal yang berisi `CREATE DATABASE` dan `USE` jika provider membatasi hak tersebut.
 3. Catat host, port, nama database, username, dan password.
 
 ## 2. Unggah project ke GitHub
 ```bash
 git init
 git add .
-git commit -m "Deploy SATESEHAT"
+git commit -m "Siapkan deploy SATESEHAT"
 git branch -M main
-git remote add origin https://github.com/USERNAME/NAMA-REPO.git
+git remote add origin https://github.com/Adit-Demon/satesehat
 git push -u origin main
 ```
 
+Pastikan `.env` tidak ikut terunggah. File tersebut sudah dilindungi oleh `.gitignore`.
+
 ## 3. Import project ke Vercel
-1. Buka https://vercel.com/new
+1. Buka https://vercel.com/new.
 2. Pilih repository SATESEHAT.
-3. Framework Preset pilih **Other**.
+3. Pilih Framework Preset **Other**.
 4. Deploy.
 
 ## 4. Tambahkan Environment Variables
 Di Vercel: Project → Settings → Environment Variables, tambahkan:
 
 - `DB_HOST`
-- `DB_PORT`
+- `DB_PORT` (biasanya `3306`)
 - `DB_DATABASE`
 - `DB_USERNAME`
 - `DB_PASSWORD`
-- `APP_WHATSAPP`
+- `APP_WHATSAPP` dengan format kode negara tanpa `+`, misalnya `6281234567890`
 - `APP_INSTAGRAM`
 - `APP_TIKTOK`
-- `ADMIN_PASSWORD`
+- `APP_GOOGLE_FORM` (boleh dikosongkan)
+- `ADMIN_PASSWORD` dengan password kuat
 
-Centang Production, Preview, dan Development lalu redeploy.
+Centang Production, Preview, dan Development lalu lakukan redeploy.
 
 ## 5. Uji website
 - Beranda: `https://domain-vercel.vercel.app/`
 - Admin: `https://domain-vercel.vercel.app/admin`
+- API pesanan: `https://domain-vercel.vercel.app/api/order_create.php`
 
-Admin akan meminta `ADMIN_PASSWORD`.
+Admin akan meminta `ADMIN_PASSWORD`. Login menggunakan cookie selama 8 jam dan tidak bergantung pada session server Vercel.
 
 ## Catatan penting
-- Jangan gunakan password database atau password admin yang mudah ditebak.
 - Pastikan provider database mengizinkan koneksi dari jaringan internet/Vercel.
-- `APP_WHATSAPP` harus memakai format kode negara tanpa tanda `+`, misalnya `6281234567890`.
+- Beberapa provider membutuhkan host SSL atau port khusus; sesuaikan variabel `DB_*` dengan data dashboard provider.
+- Jangan gunakan password database atau password admin yang mudah ditebak.

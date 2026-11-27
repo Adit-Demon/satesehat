@@ -28,7 +28,7 @@ require __DIR__ . '/includes/header.php';
       </div>
       <div class="hero-art">
         <div class="blob"></div>
-        <img src="assets/img/products/original.svg" alt="Sate buah segar SATESEHAT">
+        <img src="/assets/img/products/original.svg" alt="Sate buah segar SATESEHAT">
         <div class="float-card float-one"><span>🍓</span><div><b>Buah Fresh</b><small>Dipilih setiap hari</small></div></div>
         <div class="float-card float-two"><span>⚡</span><div><b>Pesan Cepat</b><small>Langsung via WhatsApp</small></div></div>
       </div>
@@ -41,7 +41,7 @@ require __DIR__ . '/includes/header.php';
       <div class="product-grid">
         <?php foreach ($products as $index => $product): ?>
         <article class="product-card">
-          <div class="product-image"><span class="badge"><?= $index === 2 ? 'TERLARIS' : 'FRESH' ?></span><img src="assets/img/products/<?= e($product['image']) ?>" alt="Sate Buah <?= e($product['name']) ?>"></div>
+          <div class="product-image"><span class="badge"><?= $index === 2 ? 'TERLARIS' : 'FRESH' ?></span><img src="/assets/img/products/<?= e($product['image']) ?>" alt="Sate Buah <?= e($product['name']) ?>"></div>
           <div class="product-body">
             <h3><?= e($product['name']) ?></h3>
             <p><?= e($product['description']) ?></p>
