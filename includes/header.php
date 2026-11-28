@@ -14,8 +14,10 @@ $app = require __DIR__ . '/../config/app.php';
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= e(app_asset('/assets/css/satesehat.css')) ?>">
+  <link rel="stylesheet" href="<?= e(app_asset('/assets/css/mobile-polish.css')) ?>">
 </head>
 <body>
+<!-- <a class="skip-link" href="#main-content">Lewati ke konten utama</a> -->
 <header class="topbar">
   <div class="container nav">
     <a class="brand" href="#top" aria-label="SATESEHAT beranda">

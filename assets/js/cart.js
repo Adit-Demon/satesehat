@@ -81,7 +81,13 @@ document.getElementById('orderForm')?.addEventListener('submit', async function 
     window.open(result.whatsapp_url, '_blank', 'noopener,noreferrer');
     resetCheckout();
   } catch (error) {
-    alert(error.message);
+    let notice = this.querySelector('.checkout-notice');
+    if (!notice) {
+      notice = document.createElement('div');
+      notice.className = 'checkout-notice';
+      this.prepend(notice);
+    }
+    notice.innerHTML = `<b>Pesanan belum dapat diproses.</b><span>${error.message}</span>`;
   } finally {
     button.textContent = originalText;
     refreshCart();
@@ -94,10 +100,25 @@ document.getElementById('feedbackForm')?.addEventListener('submit', async functi
   try {
     const response = await fetch(appBase + '/api/feedback_create.php', { method: 'POST', body: new FormData(this) });
     const result = await response.json();
-    alert(result.message || 'Masukan dikirim.');
+    let notice = this.querySelector('.feedback-notice');
+    if (!notice) {
+      notice = document.createElement('p');
+      notice.className = 'feedback-notice';
+      notice.setAttribute('role', 'status');
+      this.append(notice);
+    }
+    notice.textContent = result.message || 'Masukan dikirim.';
+    notice.classList.toggle('error', !response.ok);
     if (response.ok) this.reset();
   } catch (error) {
-    alert('Masukan gagal dikirim. Coba lagi ketika koneksi database tersedia.');
+    let notice = this.querySelector('.feedback-notice');
+    if (!notice) {
+      notice = document.createElement('p');
+      notice.className = 'feedback-notice error';
+      notice.setAttribute('role', 'alert');
+      this.append(notice);
+    }
+    notice.textContent = 'Masukan gagal dikirim. Coba lagi ketika koneksi database tersedia.';
   }
 });
 

@@ -3,6 +3,10 @@ declare(strict_types=1);
 require_once __DIR__ . '/../includes/helpers.php';
 
 try {
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
+        json_response(['success' => false, 'message' => 'Metode permintaan tidak valid.'], 405);
+    }
+
     $code = strtoupper(trim((string)($_GET['code'] ?? '')));
     $phone = preg_replace('/[^0-9]/', '', (string)($_GET['phone'] ?? '')) ?? '';
 

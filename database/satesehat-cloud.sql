@@ -36,6 +36,8 @@ CREATE TABLE IF NOT EXISTS orders (
     handled_by INT UNSIGNED NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+    idempotency_key VARCHAR(100) NULL,
+    UNIQUE KEY uq_orders_idempotency (idempotency_key),
     FOREIGN KEY (handled_by) REFERENCES app_users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 

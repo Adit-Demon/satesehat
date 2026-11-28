@@ -1,6 +1,6 @@
 Options -Indexes
 
-<FilesMatch "\.(sql|ini|log)$">
+<FilesMatch "^\.env$|^\.env\.local$|^\.env\..*\.local$|\.(sql|ini|log|pem|key|crt)$">
     Require all denied
 </FilesMatch>
 

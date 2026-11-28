@@ -16,7 +16,7 @@ try {
 }
 require __DIR__ . '/includes/header.php';
 ?>
-<main id="top">
+<main id="main-content" tabindex="-1"><span id="top" aria-hidden="true"></span>
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
