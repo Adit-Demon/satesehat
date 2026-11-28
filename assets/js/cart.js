@@ -114,7 +114,14 @@ document.getElementById('trackingForm')?.addEventListener('submit', async functi
 
     const order = payload.order;
     const items = order.items.map(item => `${item.qty}× ${item.name}`).join(', ');
-    result.innerHTML = `<div class="tracking-card"><span class="tracking-status">${order.status}</span><b>${order.code}</b><p>${items}</p><div><span>Total ${rupiah(order.total)}</span><span>Bayar: ${order.payment_status}</span></div></div>`;
+    const stages=['Baru','Diproses','Selesai'];
+    const currentIndex=stages.indexOf(order.status);
+    const cancelled=order.status==='Dibatalkan';
+    const timeline=cancelled
+      ? '<div class="timeline cancelled"><span>Pesanan dibatalkan</span></div>'
+      : `<div class="timeline">${stages.map((stage,index)=>`<div class="timeline-step ${index<currentIndex?'done':index===currentIndex?'active':''}"><span>${index<currentIndex?'✓':index+1}</span><small>${stage==='Baru'?'Diterima':stage==='Diproses'?'Diproses':'Selesai'}</small></div>`).join('')}</div>`;
+    const whatsapp=document.querySelector('meta[name="satesehat-whatsapp"]')?.content||'';
+    result.innerHTML=`<div class="tracking-card"><div class="tracking-card-head"><div><span class="tracking-label">Kode pesanan</span><b>${order.code}</b></div><span class="tracking-status status-${order.status.toLowerCase()}">${order.status}</span></div>${timeline}<div class="tracking-summary"><div><span>Produk</span><p>${items}</p></div><div><span>Total</span><b>${rupiah(order.total)}</b></div><div><span>Pembayaran</span><b>${order.payment_status}</b></div></div><a class="tracking-help" href="https://wa.me/${whatsapp}" target="_blank" rel="noopener">Butuh bantuan? Hubungi WhatsApp</a></div>`;
   } catch (error) {
     result.innerHTML = `<p class="tracking-error">${error.message}</p>`;
   }
