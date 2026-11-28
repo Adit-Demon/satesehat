@@ -13,7 +13,7 @@ $app = require __DIR__ . '/../config/app.php';
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= e(app_url('/assets/css/satesehat.css')) ?>">
+  <link rel="stylesheet" href="<?= e(app_asset('/assets/css/satesehat.css')) ?>">
 </head>
 <body>
 <header class="topbar">

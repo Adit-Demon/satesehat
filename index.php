@@ -59,7 +59,7 @@ require __DIR__ . '/includes/header.php';
       <div class="product-grid">
         <?php foreach ($products as $index => $product): ?>
         <article class="product-card">
-          <div class="product-image"><span class="badge"><?= $index === 2 ? 'TERLARIS' : 'FRESH' ?></span><img src="<?= e(app_url('/assets/img/products/' . $product['image'])) ?>" alt="Sate Buah <?= e($product['name']) ?>"></div>
+          <div class="product-image"><span class="badge"><?= $index === 2 ? 'TERLARIS' : 'FRESH' ?></span><img src="<?= e(product_image_url((string)($product['image'] ?? ''))) ?>" alt="Sate Buah <?= e($product['name']) ?>"></div>
           <div class="product-body">
             <h3>Fruit Mix <?= e($product['name']) ?></h3>
             <p><?= e($product['description']) ?></p>

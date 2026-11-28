@@ -78,3 +78,17 @@ function app_url(string $path = ''): string {
     }
     return $path;
 }
+
+function app_asset(string $path): string {
+    $url = app_url($path);
+    $file = dirname(__DIR__) . '/' . ltrim($path, '/');
+    $version = is_file($file) ? (string)filemtime($file) : '1';
+    return $url . '?v=' . $version;
+}
+
+function product_image_url(?string $image): string {
+    $image = trim((string)$image);
+    if ($image === '') return app_url('/assets/img/products/original.svg');
+    if (str_starts_with($image, 'data:image/')) return $image;
+    return app_asset('/assets/img/products/' . ltrim($image, '/'));
+}
