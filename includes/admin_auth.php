@@ -69,3 +69,41 @@ function admin_log(array $user, string $action, ?string $entity = null, $entityI
         $stmt->execute([$user['id'], $user['username'], $action, $entity, $entityId === null ? null : (string)$entityId, $details, $_SERVER['REMOTE_ADDR'] ?? null]);
     } catch (Throwable) {}
 }
+
+function ensure_role_schema(): void {
+    $pdo = db();
+    $pdo->exec("CREATE TABLE IF NOT EXISTS app_users (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        username VARCHAR(50) NOT NULL UNIQUE,
+        password_hash VARCHAR(255) NOT NULL,
+        full_name VARCHAR(100) NOT NULL,
+        role ENUM('admin','staff','kasir') NOT NULL,
+        is_active TINYINT(1) NOT NULL DEFAULT 1,
+        last_login TIMESTAMP NULL,
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS activity_logs (
+        id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        user_id INT UNSIGNED NULL,
+        username VARCHAR(50) NULL,
+        action VARCHAR(100) NOT NULL,
+        entity VARCHAR(50) NULL,
+        entity_id VARCHAR(50) NULL,
+        details TEXT NULL,
+        ip_address VARCHAR(45) NULL,
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        INDEX (user_id)
+    ) ENGINE=InnoDB");
+
+    $columns = $pdo->query("SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'orders'")->fetchAll(PDO::FETCH_COLUMN);
+    if (!in_array('payment_status', $columns, true)) {
+        $pdo->exec("ALTER TABLE orders ADD COLUMN payment_status VARCHAR(20) NOT NULL DEFAULT 'Belum Dibayar'");
+    }
+    if (!in_array('handled_by', $columns, true)) {
+        $pdo->exec("ALTER TABLE orders ADD COLUMN handled_by INT UNSIGNED NULL");
+    }
+    if (!in_array('updated_at', $columns, true)) {
+        $pdo->exec("ALTER TABLE orders ADD COLUMN updated_at TIMESTAMP NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP");
+    }
+}

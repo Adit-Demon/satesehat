@@ -1,6 +1,25 @@
 <?php
 declare(strict_types=1);
 
+function load_project_env(): void {
+    static $loaded = false;
+    if ($loaded) return;
+    $loaded = true;
+    $envFile = dirname(__DIR__) . '/.env';
+    if (!is_file($envFile) || !is_readable($envFile)) return;
+    foreach (file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
+        $line = trim($line);
+        if ($line === '' || str_starts_with($line, '#') || !str_contains($line, '=')) continue;
+        [$name, $value] = array_map('trim', explode('=', $line, 2));
+        if ($name === '') continue;
+        $value = trim($value, " \t\n\r\0\x0B\"'");
+        if (getenv($name) === false) putenv($name . '=' . $value);
+        if (!array_key_exists($name, $_ENV)) $_ENV[$name] = $value;
+    }
+}
+
+load_project_env();
+
 function e(?string $value): string {
     return htmlspecialchars($value ?? '', ENT_QUOTES, 'UTF-8');
 }

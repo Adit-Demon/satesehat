@@ -15,7 +15,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
     $username = strtolower(trim((string)($_POST['username'] ?? '')));
     $password = (string)($_POST['password'] ?? '');
     try {
+        ensure_role_schema();
         $pdo = db();
+
+        if ($username === 'admin') {
+            $adminStmt = $pdo->prepare('SELECT id, password_hash FROM app_users WHERE username = ? LIMIT 1');
+            $adminStmt->execute(['admin']);
+            $adminRow = $adminStmt->fetch();
+
+            if (!$adminRow) {
+                $stmt = $pdo->prepare("INSERT INTO app_users (username, password_hash, full_name, role, is_active) VALUES ('admin', ?, 'Administrator', 'admin', 1)");
+                $stmt->execute([password_hash(admin_secret(), PASSWORD_DEFAULT)]);
+            } elseif (!password_verify(admin_secret(), (string)$adminRow['password_hash'])) {
+                $stmt = $pdo->prepare('UPDATE app_users SET password_hash = ?, full_name = ?, role = ?, is_active = 1 WHERE id = ?');
+                $stmt->execute([password_hash(admin_secret(), PASSWORD_DEFAULT), 'Administrator', 'admin', (int)$adminRow['id']]);
+            }
+        }
+
         $count = (int)$pdo->query('SELECT COUNT(*) FROM app_users')->fetchColumn();
         if ($count === 0) {
             $bootstrapPassword = admin_secret();
