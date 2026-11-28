@@ -70,8 +70,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $id = (int)$_POST['order_id']; $status = (string)$_POST['status'];
             $allowed = ['Baru','Diproses','Selesai','Dibatalkan'];
             if ($id > 0 && in_array($status, $allowed, true)) {
-                $pdo->prepare('UPDATE orders SET status=?, handled_by=? WHERE id=?')->execute([$status,(int)$currentUser['id'],$id]);
-                admin_log($currentUser,'update_order_status','orders',$id,$status);
+                $row = $pdo->prepare('SELECT status FROM orders WHERE id=? FOR UPDATE');
+                $row->execute([$id]);
+                $current = (string)($row->fetchColumn() ?: '');
+                $transitions = [
+                    'Baru' => ['Diproses','Dibatalkan'],
+                    'Diproses' => ['Selesai','Dibatalkan'],
+                    'Selesai' => [],
+                    'Dibatalkan' => [],
+                ];
+                if ($current === '' || $status === $current || in_array($status, $transitions[$current] ?? [], true) || $role === 'admin') {
+                    $pdo->prepare('UPDATE orders SET status=?, handled_by=? WHERE id=?')->execute([$status,(int)$currentUser['id'],$id]);
+                    admin_log($currentUser,'update_order_status','orders',$id,$status);
+                }
             }
         } elseif ($action === 'order_save' && in_array($role,['admin','staff'],true)) {
             $id=(int)$_POST['order_id'];

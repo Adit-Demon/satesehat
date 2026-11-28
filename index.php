@@ -102,6 +102,22 @@ require __DIR__ . '/includes/header.php';
     </form>
   </div></section>
 
+  <section class="tracking-section" id="lacak">
+    <div class="container tracking-inner">
+      <div>
+        <span class="kicker">LACAK PESANAN</span>
+        <h2>Cek Status Pesanan</h2>
+        <p>Masukkan kode pesanan dan nomor WhatsApp yang digunakan saat checkout.</p>
+      </div>
+      <form id="trackingForm" class="tracking-form">
+        <input name="code" required placeholder="Kode pesanan (SSH-...)" pattern="SSH-[0-9]{6}-[A-Z0-9]{8}" aria-label="Kode pesanan">
+        <input name="phone" type="tel" required placeholder="Nomor WhatsApp" aria-label="Nomor WhatsApp">
+        <button type="submit" class="btn btn-primary">Lacak Pesanan</button>
+      </form>
+      <div id="trackingResult" class="tracking-result" aria-live="polite"></div>
+    </div>
+  </section>
+
   <section class="feedback"><div class="container feedback-inner"><div><span class="kicker">SUARA PELANGGAN</span><h2>Masukanmu Berarti</h2><p>Ceritakan pengalamanmu agar SATESEHAT makin segar.</p></div><form id="feedbackForm" class="feedback-form"><input name="customer_name" placeholder="Nama (opsional)"><textarea name="message" required placeholder="Tulis masukan atau keluhan..."></textarea><button type="submit" class="btn btn-primary">Kirim Masukan</button></form></div></section>
 </main>
 <?php require __DIR__ . '/includes/footer.php'; ?>

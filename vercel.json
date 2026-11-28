@@ -8,6 +8,7 @@
     { "src": "^/admin/order-status/?$", "dest": "/api/order_status.php" },
     { "src": "^/admin/?$", "dest": "/api/admin.php" },
     { "src": "^/$", "dest": "/api/index.php" },
+    { "src": "^/api/order_lookup(?:\\.php)?/?$", "dest": "/api/order_lookup.php" },
     { "handle": "filesystem" }
   ],
   "headers": [

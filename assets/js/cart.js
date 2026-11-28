@@ -33,6 +33,14 @@ function refreshCart() {
   checkout.disabled = count === 0;
 }
 
+let checkoutKey = crypto.randomUUID?.() || ('SSH-' + Date.now() + '-' + Math.random().toString(36).slice(2));
+
+function resetCheckout() {
+  document.querySelectorAll('.quantity input').forEach(input => { input.value = 0; });
+  checkoutKey = crypto.randomUUID?.() || ('SSH-' + Date.now() + '-' + Math.random().toString(36).slice(2));
+  refreshCart();
+}
+
 document.querySelectorAll('.quantity').forEach(control => {
   const input = control.querySelector('.qty-input');
   control.querySelector('.qty-plus').addEventListener('click', () => {
@@ -48,8 +56,15 @@ document.querySelectorAll('.quantity').forEach(control => {
 
 document.getElementById('orderForm')?.addEventListener('submit', async function (event) {
   event.preventDefault();
+  if (!this.checkValidity()) {
+    this.reportValidity();
+    return;
+  }
+
   const form = new FormData(this);
+  form.set('idempotency_key', checkoutKey);
   const button = document.getElementById('checkoutBtn');
+  const originalText = button.textContent;
   button.disabled = true;
   button.textContent = 'Memproses pesanan...';
 
@@ -57,26 +72,25 @@ document.getElementById('orderForm')?.addEventListener('submit', async function 
     const response = await fetch(appBase + '/api/order_create.php', { method: 'POST', body: form });
     const result = await response.json();
     if (!response.ok) throw new Error(result.message || 'Pesanan gagal diproses.');
+
+    const notice = document.createElement('div');
+    notice.className = 'checkout-notice';
+    notice.innerHTML = `<b>Pesanan ${result.order_code} tersimpan.</b><span>Silakan lanjutkan konfirmasi melalui WhatsApp.</span>`;
+    this.prepend(notice);
+
     window.open(result.whatsapp_url, '_blank', 'noopener,noreferrer');
-    alert(`Pesanan ${result.order_code} berhasil disimpan.`);
+    resetCheckout();
   } catch (error) {
-    const items = JSON.parse(document.getElementById('itemsInput').value || '[]');
-    const lines = [];
-    document.querySelectorAll('.quantity').forEach(control => {
-      const qty = Number(control.querySelector('.qty-input').value) || 0;
-      if (qty) lines.push(`${qty}× ${control.dataset.name}`);
-    });
-    const text = `Halo SATESEHAT, saya mau pesan: ${lines.join(', ')}. Total: ${document.getElementById('grandTotal').textContent}. Nama: ${form.get('customer_name')}. Antar ke: ${form.get('delivery_point')}. Pembayaran: ${form.get('payment_method')}.`;
-    const whatsapp = document.querySelector('meta[name="satesehat-whatsapp"]')?.content || '6281234567890';
-    if (items.length) window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-    alert(error.message + ' Pesanan tetap bisa dilanjutkan via WhatsApp.');
+    alert(error.message);
   } finally {
+    button.textContent = originalText;
     refreshCart();
   }
 });
 
 document.getElementById('feedbackForm')?.addEventListener('submit', async function (event) {
   event.preventDefault();
+
   try {
     const response = await fetch(appBase + '/api/feedback_create.php', { method: 'POST', body: new FormData(this) });
     const result = await response.json();
@@ -84,6 +98,25 @@ document.getElementById('feedbackForm')?.addEventListener('submit', async functi
     if (response.ok) this.reset();
   } catch (error) {
     alert('Masukan gagal dikirim. Coba lagi ketika koneksi database tersedia.');
+  }
+});
+
+document.getElementById('trackingForm')?.addEventListener('submit', async function (event) {
+  event.preventDefault();
+  const result = document.getElementById('trackingResult');
+  const form = new URLSearchParams(new FormData(this));
+  result.textContent = 'Memuat status pesanan...';
+
+  try {
+    const response = await fetch(appBase + '/api/order_lookup.php?' + form.toString());
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.message || 'Status pesanan tidak ditemukan.');
+
+    const order = payload.order;
+    const items = order.items.map(item => `${item.qty}× ${item.name}`).join(', ');
+    result.innerHTML = `<div class="tracking-card"><span class="tracking-status">${order.status}</span><b>${order.code}</b><p>${items}</p><div><span>Total ${rupiah(order.total)}</span><span>Bayar: ${order.payment_status}</span></div></div>`;
+  } catch (error) {
+    result.innerHTML = `<p class="tracking-error">${error.message}</p>`;
   }
 });
 
