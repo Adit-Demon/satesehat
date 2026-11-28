@@ -21,8 +21,8 @@ require __DIR__ . '/includes/header.php';
     <div class="container hero-grid">
       <div class="hero-copy">
         <div class="eyebrow">🌿 Camilan Segar Anak Kampus</div>
-        <h1>Buah Segar,<br><span>Rasa yang Praktis.</span></h1>
-        <p>SATESEHAT menghadirkan buah segar pilihan dalam bentuk sate buah dengan kombinasi rasa, kemasan higienis, dan harga yang ramah untuk mahasiswa.</p>
+        <h1>Buah Segar,<br><span>Lebih Seru Digigit.</span></h1>
+        <p>Nikmati buah segar pilihan dalam bentuk sate buah yang praktis dibawa, mudah dinikmati, dan pas untuk teman belajar maupun nongkrong.</p>
         <div class="hero-actions"><a class="btn btn-primary" href="#menu">Pesan Sekarang <span>→</span></a><a class="btn btn-soft" href="#tentang">Kenali SATESEHAT</a></div>
         <div class="hero-proof"><b>Fresh Daily</b><i></i><b>Murah & Praktis</b><i></i><b>COD Area Kampus</b></div>
       </div>
@@ -55,7 +55,7 @@ require __DIR__ . '/includes/header.php';
 
   <section class="menu-section" id="menu">
     <div class="container">
-      <div class="section-heading"><div><span class="kicker">Pilihan Menu</span><h2>Pilih Varian Sate Buah</h2></div><p>Tersedia 3 varian favorit dengan kualitas buah segar dan kemasan praktis.</p></div>
+      <div class="section-heading"><div><span class="kicker">Varian Favorit</span><h2>Pilih Rasa, Siap Temani Harimu</h2></div><p>Tiga pilihan buah segar dengan rasa khas SATESEHAT—tinggal pilih yang paling kamu suka.</p></div>
       <div class="product-grid">
         <?php foreach ($products as $index => $product): ?>
         <article class="product-card">
@@ -82,7 +82,7 @@ require __DIR__ . '/includes/header.php';
     </div>
   </section>
 
-  <section class="steps" id="cara"><div class="container"><div class="section-heading centered"><div><span class="kicker">MUDAH BANGET</span><h2>Pesen Sekarang, Gampang Banget!</h2></div></div><div class="step-grid"><div class="step"><span>1</span><h3>Pilih Varian</h3><p>Tentukan menu favoritmu.</p></div><div class="step-line"></div><div class="step"><span>2</span><h3>Tentukan Jumlah</h3><p>Tambah kuantitas produk.</p></div><div class="step-line"></div><div class="step"><span>3</span><h3>Konfirmasi Pesanan</h3><p>Isi data dan area antar.</p></div><div class="step-line"></div><div class="step"><span>4</span><h3>Pesan via WA</h3><p>Checkout langsung ke admin.</p></div></div></div></section>
+  <section class="steps" id="cara"><div class="container"><div class="section-heading centered"><div><span class="kicker">CARANYA MUDAH</span><h2>Pesan Sekarang, Tinggal Santai</h2></div></div><div class="step-grid"><div class="step"><span>1</span><h3>Pilih Varian</h3><p>Cari rasa favoritmu.</p></div><div class="step-line"></div><div class="step"><span>2</span><h3>Tentukan Jumlah</h3><p>Tambah sesuai kebutuhan.</p></div><div class="step-line"></div><div class="step"><span>3</span><h3>Isi Data Singkat</h3><p>Masukkan area dan pembayaran.</p></div><div class="step-line"></div><div class="step"><span>4</span><h3>Kirim ke WhatsApp</h3><p>Pesanan siap dikonfirmasi.</p></div></div></div></section>
 
   <section class="order-section" id="pesan"><div class="container order-grid">
     <div class="order-intro"><span class="kicker">CHECKOUT CEPAT</span><h2>Pesan Sekarang,<br><span>Segarnya Menyusul!</span></h2><p>Pilih produk favoritmu dan data pesanan akan masuk ke WhatsApp admin secara otomatis.</p>
