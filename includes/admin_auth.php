@@ -3,17 +3,19 @@ declare(strict_types=1);
 require_once __DIR__ . '/helpers.php';
 
 function admin_secret(): string {
-    return (string)(getenv('ADMIN_PASSWORD') ?: 'sate123-change-me');
+    $configured = trim((string)(getenv('ADMIN_PASSWORD') ?: ''));
+    return $configured !== '' ? $configured : 'admin123';
 }
 
 function admin_token(array $user): string {
-    $payload = base64_encode(json_encode([
+    $rawPayload = base64_encode(json_encode([
         'id' => (int)$user['id'],
         'username' => $user['username'],
         'role' => $user['role'],
         'exp' => time() + 28800,
     ], JSON_UNESCAPED_SLASHES));
-    return rtrim(strtr($payload, '+/', '-_'), '=') . '.' . hash_hmac('sha256', $payload, admin_secret());
+    $payload = rtrim(strtr($rawPayload, '+/', '-_'), '=');
+    return $payload . '.' . hash_hmac('sha256', $payload, admin_secret());
 }
 
 function admin_user(): ?array {
@@ -96,14 +98,18 @@ function ensure_role_schema(): void {
         INDEX (user_id)
     ) ENGINE=InnoDB");
 
-    $columns = $pdo->query("SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'orders'")->fetchAll(PDO::FETCH_COLUMN);
-    if (!in_array('payment_status', $columns, true)) {
-        $pdo->exec("ALTER TABLE orders ADD COLUMN payment_status VARCHAR(20) NOT NULL DEFAULT 'Belum Dibayar'");
-    }
-    if (!in_array('handled_by', $columns, true)) {
-        $pdo->exec("ALTER TABLE orders ADD COLUMN handled_by INT UNSIGNED NULL");
-    }
-    if (!in_array('updated_at', $columns, true)) {
-        $pdo->exec("ALTER TABLE orders ADD COLUMN updated_at TIMESTAMP NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP");
+    try {
+        $columns = $pdo->query("SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'orders'")->fetchAll(PDO::FETCH_COLUMN);
+        if (!in_array('payment_status', $columns, true)) {
+            $pdo->exec("ALTER TABLE orders ADD COLUMN payment_status VARCHAR(20) NOT NULL DEFAULT 'Belum Dibayar'");
+        }
+        if (!in_array('handled_by', $columns, true)) {
+            $pdo->exec("ALTER TABLE orders ADD COLUMN handled_by INT UNSIGNED NULL");
+        }
+        if (!in_array('updated_at', $columns, true)) {
+            $pdo->exec("ALTER TABLE orders ADD COLUMN updated_at TIMESTAMP NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP");
+        }
+    } catch (Throwable) {
+        // Login tetap boleh digunakan meskipun provider membatasi ALTER TABLE.
     }
 }

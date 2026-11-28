@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
         }
         $loginError = 'Username atau password salah.';
     } catch (Throwable $e) {
-        $loginError = 'Database belum siap. Jalankan migration role database terlebih dahulu.';
+        $loginError = 'Gagal masuk: ' . $e->getMessage();
     }
 }
 
