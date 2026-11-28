@@ -14,6 +14,7 @@ $app = require __DIR__ . '/../config/app.php';
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= e(app_url('/assets/css/style.css')) ?>">
   <link rel="stylesheet" href="<?= e(app_url('/assets/css/redesign.css')) ?>">
+  <link rel="stylesheet" href="<?= e(app_url('/assets/css/premium.css')) ?>">
 </head>
 <body>
 <header class="topbar">
@@ -24,10 +25,12 @@ $app = require __DIR__ . '/../config/app.php';
     </a>
     <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
     <nav class="nav-links">
-      <a href="#menu">Menu</a>
+      <a href="#tentang">Tentang Kami</a>
+      <a href="#menu">Menu Produk</a>
       <a href="#keunggulan">Keunggulan</a>
       <a href="#cara">Cara Pesan</a>
-      <a class="nav-order" href="#pesan">Pesan Sekarang</a>
+      <a href="#kontak">Kontak</a>
     </nav>
+    <a class="nav-order" href="#pesan">Pesan Sekarang ↗</a>
   </div>
 </header>

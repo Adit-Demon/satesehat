@@ -1,5 +1,5 @@
 <?php $app = $app ?? require __DIR__ . '/../config/app.php'; ?>
-<footer>
+<footer id="kontak">
   <div class="container footer-grid">
     <div><div class="brand footer-brand"><img src="<?= e(app_url('/assets/img/logo.svg')) ?>" alt=""><span>SATESEHAT</span></div><p>Segarnya buah dalam satu tusukan, dibuat fresh untuk menemani hari kamu.</p></div>
     <div><h3>Menu Cepat</h3><a href="#menu">Katalog Produk</a><a href="#cara">Cara Pemesanan</a><a href="#pesan">Pesan Sekarang</a></div>
