@@ -53,6 +53,23 @@ Centang Production, Preview, dan Development lalu lakukan redeploy.
 
 Admin akan meminta `ADMIN_PASSWORD`. Login menggunakan cookie selama 8 jam dan tidak bergantung pada session server Vercel.
 
+## 6. Aktifkan akses Admin, Staff, dan Kasir
+
+1. Jalankan migration `database/2026-11-28-role-access.sql` melalui SQL Console database.
+2. Pastikan environment variable `ADMIN_PASSWORD` sudah diisi dengan password kuat.
+3. Buka `/admin`.
+4. Login pertama menggunakan:
+   - Username: `admin`
+   - Password: nilai `ADMIN_PASSWORD`
+5. Setelah login sebagai Admin, buka tab **Pengguna** untuk membuat akun Staff atau Kasir dan mengubah password.
+
+Hak akses bawaan:
+- `admin`: seluruh fitur, akun pengguna, produk, pesanan, status pembayaran, masukan, dan audit log.
+- `staff`: mengelola produk dan masukan, serta memperbarui status pesanan.
+- `kasir`: memperbarui status pesanan dan status pembayaran, tanpa mengelola produk atau akun pengguna.
+
+Pengelolaan dilakukan melalui dashboard, bukan SQL bebas, agar setiap perubahan penting tercatat pada audit log.
+
 ## Catatan penting
 - Pastikan provider database mengizinkan koneksi dari jaringan internet/Vercel.
 - Beberapa provider membutuhkan host SSL atau port khusus; sesuaikan variabel `DB_*` dengan data dashboard provider.
