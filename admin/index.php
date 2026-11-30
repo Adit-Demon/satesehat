@@ -112,18 +112,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 $type=@getimagesize($upload['tmp_name']);
                 if (!$type || !isset($allowed[(int)$type[2]])) throw new RuntimeException('Format gambar harus JPG, PNG, GIF, atau WebP.');
 
-                $directory=dirname(__DIR__).'/assets/img/products';
-                if (!is_dir($directory)) mkdir($directory,0775,true);
                 $extension=$allowed[(int)$type[2]];
-
-                if (getenv('VERCEL') === '1') {
-                    $image='data:image/'.$extension.';base64,'.base64_encode(file_get_contents($upload['tmp_name']));
-                } else {
-                    $fileName='product-'.date('YmdHis').'-'.bin2hex(random_bytes(5)).'.'.$extension;
-                    $target=$directory.'/'.$fileName;
-                    if (!move_uploaded_file($upload['tmp_name'],$target)) throw new RuntimeException('Gambar tidak dapat disimpan pada server.');
-                    $image=$fileName;
-                }
+                $fileName='product-'.date('YmdHis').'-'.bin2hex(random_bytes(5)).'.'.$extension;
+                $image=upload_image_to_imgbb($upload['tmp_name'],$fileName);
             }
 
             if ($name!=='' && $price>=0) {
@@ -233,7 +224,8 @@ function openProduct(product){
   const imagePreview=document.getElementById('productImagePreview');
   const previewWrap=document.getElementById('productPreviewWrap');
   if (product?.image) {
-    imagePreview.src=String(product.image).startsWith('data:image/')?product.image:'<?= e(app_asset('/assets/img/products/')) ?>'+encodeURIComponent(product.image);
+    const imageValue=String(product.image);
+    imagePreview.src=/^(https?:\/\/|data:image\/)/.test(imageValue)?imageValue:'<?= e(app_asset('/assets/img/products/')) ?>'+encodeURIComponent(imageValue);
     previewWrap.style.display='block';
   } else {
     imagePreview.src=''; previewWrap.style.display='none';

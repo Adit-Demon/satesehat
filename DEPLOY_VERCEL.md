@@ -43,6 +43,7 @@ Di Vercel: Project → Settings → Environment Variables, tambahkan:
 - `APP_QRIS` (URL atau informasi QRIS, boleh dikosongkan)
 - `APP_BANK`
 - `APP_EWALLET`
+- `IMGBB_API_KEY` (ambil API key gratis dari https://api.imgbb.com/)
 
 Centang Production, Preview, dan Development lalu lakukan redeploy.
 
@@ -74,3 +75,8 @@ Pengelolaan dilakukan melalui dashboard, bukan SQL bebas, agar setiap perubahan 
 - Pastikan provider database mengizinkan koneksi dari jaringan internet/Vercel.
 - Beberapa provider membutuhkan host SSL atau port khusus; sesuaikan variabel `DB_*` dengan data dashboard provider.
 - Jangan gunakan password database atau password admin yang mudah ditebak.
+
+## Konfigurasi upload gambar produk
+1. Buat account ImgBB dan ambil API key pada https://api.imgbb.com/.
+2. Tambahkan `IMGBB_API_KEY` ke Environment Variables Vercel.
+3. Upload baru produk akan disimpan ke ImgBB; gambar lama yang berupa nama file lokal tetap dapat ditampilkan.

@@ -86,9 +86,50 @@ function app_asset(string $path): string {
     return $url . '?v=' . $version;
 }
 
+function upload_image_to_imgbb(string $temporaryFile, string $fileName): string {
+    $apiKey = trim((string)(getenv('IMGBB_API_KEY') ?: ''));
+    if ($apiKey === '') throw new RuntimeException('IMGBB_API_KEY belum dikonfigurasi.');
+
+    $imageData = base64_encode((string)file_get_contents($temporaryFile));
+    if ($imageData === '') throw new RuntimeException('Gambar tidak dapat dibaca.');
+
+    $postData = http_build_query([
+        'key' => $apiKey,
+        'image' => $imageData,
+        'name' => pathinfo($fileName, PATHINFO_FILENAME),
+    ]);
+
+    $curl = curl_init('https://api.imgbb.com/1/upload');
+    curl_setopt_array($curl, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => $postData,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => 30,
+        CURLOPT_CONNECTTIMEOUT => 10,
+        CURLOPT_HTTPHEADER => ['Accept: application/json'],
+    ]);
+
+    $response = curl_exec($curl);
+    $curlError = curl_error($curl);
+    $status = (int)curl_getinfo($curl, CURLINFO_HTTP_CODE);
+    curl_close($curl);
+
+    if ($response === false || $curlError !== '') throw new RuntimeException('Gagal menghubungi ImgBB: ' . $curlError);
+
+    $payload = json_decode((string)$response, true);
+    if ($status < 200 || $status >= 300 || !is_array($payload) || empty($payload['success'])) {
+        $message = is_array($payload) ? (string)($payload['error']['message'] ?? 'Upload ImgBB ditolak.') : 'Upload ImgBB gagal.';
+        throw new RuntimeException($message);
+    }
+
+    $url = trim((string)($payload['data']['url'] ?? $payload['data']['display_url'] ?? ''));
+    if ($url === '') throw new RuntimeException('ImgBB tidak mengembalikan URL gambar.');
+    return $url;
+}
+
 function product_image_url(?string $image): string {
     $image = trim((string)$image);
     if ($image === '') return app_url('/assets/img/products/original.svg');
-    if (str_starts_with($image, 'data:image/')) return $image;
+    if (str_starts_with($image, 'http://') || str_starts_with($image, 'https://') || str_starts_with($image, 'data:image/')) return $image;
     return app_asset('/assets/img/products/' . ltrim($image, '/'));
 }
